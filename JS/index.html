@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Abdul Muqeet — UI/UX Designer and Web Development Learner. I create thoughtful digital experiences." />
+  <meta name="theme-color" content="#090d18" />
+  <title>Abdul Muqeet | UI/UX Designer & Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090d18;--panel:#101827;--panel2:#121e30;--text:#eef3ff;--muted:#9aa8bd;--line:rgba(173,195,230,.13);--accent:#69e0d0;--accent2:#7b8cff;--shadow:0 24px 70px rgba(0,0,0,.28)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 8%,rgba(67,111,190,.17),transparent 34%),radial-gradient(ellipse at 88% 32%,rgba(42,183,165,.10),transparent 28%),linear-gradient(140deg,#090d18,#0b1220 55%,#090d18)}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1120px,calc(100% - 44px));margin:auto}
+    .navbar{position:fixed;z-index:20;top:0;width:100%;border-bottom:1px solid transparent;transition:.3s;background:rgba(9,13,24,.68);backdrop-filter:blur(18px)}
+    .navbar.scrolled{border-color:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.15)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:700 1.25rem "Space Grotesk";letter-spacing:-.7px}.brand span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:.92rem}
+    .nav-links a{transition:.2s}.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .icon-btn,.menu-btn{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;cursor:pointer}
+    .menu-btn{display:none;font-size:1.2rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:12px;font-weight:700;font-size:.92rem;border:1px solid transparent;transition:.25s;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#07131a;box-shadow:0 8px 28px rgba(105,224,208,.15)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(105,224,208,.25)}
+    .btn-outline{border-color:var(--line);background:rgba(255,255,255,.025);color:var(--text)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    section{padding:105px 0}
+    .hero{min-height:100vh;display:flex;align-items:center;padding-top:130px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:65px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.12;letter-spacing:-1.6px}
+    h1{font-size:clamp(3rem,6vw,5.5rem);max-width:700px}
+    .gradient{background:linear-gradient(100deg,var(--accent),#8da2ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{color:var(--muted);font-size:1.08rem;max-width:590px;margin:25px 0 30px}
+    .hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:45px;color:var(--muted);font-size:.86rem}
+    .hero-meta strong{display:block;color:var(--text);font:600 1.2rem "Space Grotesk"}
+    .visual-wrap{position:relative;display:grid;place-items:center;min-height:440px}
+    .orbit{position:absolute;width:360px;height:360px;border:1px solid rgba(105,224,208,.18);border-radius:50%;animation:spin 24s linear infinite}
+    .orbit:before,.orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 22px var(--accent)}
+    .orbit:before{top:42px;left:46px}.orbit:after{bottom:35px;right:38px;background:var(--accent2);box-shadow:0 0 22px var(--accent2)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .profile-card{width:min(320px,85%);aspect-ratio:4/4.6;border:1px solid rgba(173,195,230,.2);border-radius:28px;background:linear-gradient(145deg,rgba(30,48,73,.92),rgba(13,23,38,.94));box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .profile-card:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(105,224,208,.13);filter:blur(50px);top:10px;right:-60px}
+    .monogram{font:700 7rem "Space Grotesk";letter-spacing:-12px;color:rgba(238,243,255,.9);position:relative;text-shadow:0 15px 45px rgba(0,0,0,.35)}
+    .floating-tag{position:absolute;padding:11px 15px;border:1px solid var(--line);border-radius:13px;background:rgba(16,24,39,.9);box-shadow:var(--shadow);font-size:.82rem;color:var(--text)}
+    .tag-one{top:58px;right:-10px}.tag-two{bottom:65px;left:-18px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:45px}
+    .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:1.7px;font-size:.75rem;font-weight:700;margin-bottom:13px}
+    h2{font-size:clamp(2.2rem,4vw,3.25rem)}
+    .section-intro{color:var(--muted);max-width:440px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .panel{background:linear-gradient(145deg,rgba(18,30,48,.88),rgba(13,21,35,.88));border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+    .about-text p{color:var(--muted);margin:15px 0}
+    .about-text p:first-of-type{margin-top:0}
+    .highlight{color:var(--text);font-weight:600}
+    .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+    .skill{padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+    .skill b{display:block;font-size:.94rem}.skill span{font-size:.78rem;color:var(--muted)}
+    .skill-icon{font-size:1.2rem;margin-bottom:7px}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{padding:27px;border:1px solid var(--line);border-radius:20px;background:rgba(16,24,39,.7);transition:.3s}
+    .service-card:hover{transform:translateY(-7px);border-color:rgba(105,224,208,.45)}
+    .service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(105,224,208,.1);font-size:1.35rem;margin-bottom:22px}
+    .service-card h3{font-size:1.2rem;letter-spacing:-.5px;margin-bottom:11px}
+    .service-card p{font-size:.9rem;color:var(--muted)}
+    .filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+    .filter{padding:9px 15px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:30px;cursor:pointer;font-size:.83rem}
+    .filter.active,.filter:hover{background:rgba(105,224,208,.12);border-color:var(--accent);color:var(--accent)}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .project{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(16,24,39,.78);transition:.3s}
+    .project:hover{transform:translateY(-5px);border-color:rgba(105,224,208,.4)}
+    .project-art{height:215px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a3150,#122b3a)}
+    .project-art.alt{background:linear-gradient(135deg,#33275a,#17233e)}
+    .project-art.warm{background:linear-gradient(135deg,#493b35,#1d2938)}
+    .project-art.green{background:linear-gradient(135deg,#164c4c,#192c43)}
+    .mock-window{width:72%;height:68%;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(7,14,26,.62);padding:12px;box-shadow:0 15px 35px rgba(0,0,0,.25);transform:rotate(-4deg)}
+    .mock-bar{height:7px;width:42%;border-radius:10px;background:var(--accent);margin-bottom:12px}
+    .mock-lines{height:7px;width:78%;border-radius:10px;background:rgba(255,255,255,.22);margin:8px 0}
+    .mock-block{height:55px;width:100%;border-radius:6px;background:linear-gradient(90deg,rgba(105,224,208,.25),rgba(123,140,255,.3));margin-top:12px}
+    .project-content{padding:23px}.project-content h3{font-size:1.25rem;letter-spacing:-.5px}
+    .project-content p{color:var(--muted);font-size:.88rem;margin:9px 0 17px}
+    .chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:.72rem;color:#c3d0e3;padding:5px 9px;background:rgba(255,255,255,.06);border-radius:20px}
+    .project-link{display:inline-flex;margin-top:18px;color:var(--accent);font-size:.85rem;font-weight:700}
+    .project[hidden]{display:none}
+    .journey{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .journey-card h3{font-size:1.2rem;letter-spacing:-.4px;margin-bottom:20px}
+    .timeline-item{border-left:1px solid rgba(105,224,208,.45);padding:0 0 22px 20px;position:relative}
+    .timeline-item:before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;background:var(--accent);border-radius:50%}
+    .timeline-item b{display:block}.timeline-item span{font-size:.8rem;color:var(--accent)}
+    .timeline-item p{font-size:.88rem;color:var(--muted);margin-top:5px}
+    .contact-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;padding:40px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(135deg,rgba(19,39,57,.9),rgba(16,24,39,.9))}
+    .contact-info p{color:var(--muted);margin:16px 0 25px}
+    .contact-detail{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:.9rem;margin:13px 0}
+    .contact-detail strong{color:var(--text);font-weight:500}
+    form{display:grid;gap:13px}
+    input,textarea{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(5,11,20,.45);color:var(--text);font:inherit;outline:none}
+    input:focus,textarea:focus{border-color:var(--accent)}
+    textarea{min-height:130px;resize:vertical}
+    .form-note{font-size:.75rem;color:var(--muted)}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .socials{display:flex;gap:15px}.socials a:hover{color:var(--accent)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .back-top{position:fixed;bottom:22px;right:22px;width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--accent);cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+    .back-top.show{opacity:1;pointer-events:auto}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:20px}.visual-wrap{min-height:360px;grid-row:1}.hero-copy{max-width:680px}.hero{padding-top:115px}.about-grid,.contact-box{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.journey{grid-template-columns:1fr 1fr}}
+    @media(max-width:620px){.container{width:min(100% - 32px,1120px)}.nav-inner{height:68px}.menu-btn{display:block}.nav-links{position:absolute;top:68px;left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px;border:1px solid var(--line);border-radius:16px;background:#101827;box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a{padding:12px}.nav-actions .btn{display:none}section{padding:78px 0}.hero{min-height:auto;padding-bottom:55px}.visual-wrap{min-height:310px}.orbit{width:270px;height:270px}.profile-card{width:230px}.monogram{font-size:5.5rem}.tag-one{right:0;top:35px}.tag-two{left:0;bottom:35px}h1{font-size:3.2rem}.hero-meta{gap:18px}.services-grid,.projects-grid,.journey{grid-template-columns:1fr}.panel{padding:23px}.contact-box{padding:25px}.skill-grid{grid-template-columns:1fr 1fr}.footer-inner{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">AM<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#services">What I Do</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
+        <a class="btn btn-primary" href="#contact">Let's talk <span>↗</span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow"><span class="dot"></span> Available to learn & collaborate</div>
+          <h1>Hi, I'm<br><span class="gradient">Abdul Muqeet.</span></h1>
+          <h3 style="font-size:clamp(1.2rem,2.3vw,1.65rem);letter-spacing:-.5px;margin-top:15px">UI/UX Designer <span style="color:var(--muted)">&</span> Aspiring Web Developer</h3>
+          <p class="hero-copy">I enjoy turning ideas into clean, intuitive digital experiences. I’m building my web development skills while bringing a user-first design mindset to every project.</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a><a class="btn btn-outline" href="#contact">Get in touch</a></div>
+          <div class="hero-meta"><div><strong>UI/UX</strong>Design mindset</div><div><strong>Web</strong>Learning by building</div><div><strong>Always</strong>Curious & improving</div></div>
+        </div>
+        <div class="visual-wrap reveal">
+          <div class="orbit"></div>
+          <div class="profile-card"><div class="monogram">AM<span style="color:var(--accent)">.</span></div></div>
+          <div class="floating-tag tag-one">✦ Creative thinking</div><div class="floating-tag tag-two">⌘ Design + Development</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">A little about me</div><h2>Design with purpose.<br><span class="gradient">Build with curiosity.</span></h2></div><p class="section-intro">A growing creative developer focused on making digital products feel simple, useful, and enjoyable.</p></div>
+        <div class="about-grid">
+          <div class="panel about-text reveal">
+            <h3 style="font-size:1.35rem;letter-spacing:-.5px">My story</h3>
+            <p>I'm <span class="highlight">Abdul Muqeet</span>, a UI/UX enthusiast and web development learner. I like understanding how people use digital products and designing interfaces that make those experiences better.</p>
+            <p>Right now, I'm strengthening my front-end development foundations, practising through projects, and learning how to bring designs to life in the browser.</p>
+            <p>My goal is to grow into a well-rounded developer who can connect thoughtful design with clean, functional code.</p>
+            <a class="btn btn-outline" href="#contact" style="margin-top:12px">Let's connect ↗</a>
+          </div>
+          <div class="panel reveal">
+            <h3 style="font-size:1.35rem;letter-spacing:-.5px">Skills I'm developing</h3>
+            <div class="skill-grid">
+              <div class="skill"><div class="skill-icon">🎨</div><b>UI/UX Design</b><span>Layouts, user flows & usability</span></div>
+              <div class="skill"><div class="skill-icon">✏️</div><b>Figma</b><span>Wireframes & prototypes</span></div>
+              <div class="skill"><div class="skill-icon">🌐</div><b>Web Development</b><span>Learning front-end foundations</span></div>
+              <div class="skill"><div class="skill-icon">🧩</div><b>Problem Solving</b><span>Practice through projects</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">What I do</div><h2>Where creativity<br><span class="gradient">meets technology.</span></h2></div><p class="section-intro">The areas I enjoy exploring and the ways I can contribute as I continue to grow.</p></div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon">✦</div><h3>UI/UX Design</h3><p>Designing clear layouts and intuitive user journeys with a focus on usability, consistency, and visual hierarchy.</p></article>
+          <article class="service-card reveal"><div class="service-icon">⌘</div><h3>Web Development</h3><p>Learning to create responsive, accessible web experiences and translating interface ideas into working pages.</p></article>
+          <article class="service-card reveal"><div class="service-icon">◈</div><h3>Creative Problem Solving</h3><p>Exploring ideas, testing different approaches, and improving digital experiences through feedback and iteration.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">Selected work</div><h2>Things I'm <span class="gradient">building.</span></h2></div><p class="section-intro">A space for practice projects, design explorations, and future case studies. Replace these examples with your real work.</p></div>
+        <div class="filter-row reveal" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all">All projects</button><button class="filter" data-filter="design">UI/UX Design</button><button class="filter" data-filter="development">Web Development</button>
+        </div>
+        <div class="projects-grid">
+          <article class="project reveal" data-category="design"><div class="project-art"><div class="mock-window"><div class="mock-bar"></div><div class="mock-lines"></div><div class="mock-lines" style="width:58%"></div><div class="mock-block"></div></div></div><div class="project-content"><h3>Modern Dashboard Concept</h3><p>A clean dashboard interface exploration focused on hierarchy, readability, and useful data presentation.</p><div class="chips"><span class="chip">UI Design</span><span class="chip">Figma</span><span class="chip">Dashboard</span></div><a class="project-link" href="#contact">Ask about this concept ↗</a></div></article>
+          <article class="project reveal" data-category="design"><div class="project-art alt"><div class="mock-window"><div class="mock-bar" style="background:#a99bff"></div><div class="mock-lines"></div><div class="mock-block" style="background:linear-gradient(90deg,rgba(169,155,255,.3),rgba(105,224,208,.3))"></div></div></div><div class="project-content"><h3>Mobile App Experience</h3><p>A mobile-first interface concept exploring simple navigation, consistent components, and user-friendly flows.</p><div class="chips"><span class="chip">UX Research</span><span class="chip">Wireframing</span><span class="chip">Prototype</span></div><a class="project-link" href="#contact">Ask about this concept ↗</a></div></article>
+          <article class="project reveal" data-category="development"><div class="project-art green"><div class="mock-window"><div class="mock-bar"></div><div class="mock-lines"></div><div class="mock-lines" style="width:65%"></div><div class="mock-block"></div></div></div><div class="project-content"><h3>Responsive Landing Page</h3><p>A front-end practice project focused on responsive layouts and a polished experience across screen sizes.</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Responsive</span></div><a class="project-link" href="#contact">Ask about this project ↗</a></div></article>
+          <article class="project reveal" data-category="development"><div class="project-art warm"><div class="mock-window"><div class="mock-bar" style="background:#ffbd8c"></div><div class="mock-lines"></div><div class="mock-block" style="background:linear-gradient(90deg,rgba(255,189,140,.3),rgba(123,140,255,.3))"></div></div></div><div class="project-content"><h3>Personal Web Experiments</h3><p>A collection of small experiments to practise front-end fundamentals and turn new concepts into practical work.</p><div class="chips"><span class="chip">Web</span><span class="chip">Learning</span><span class="chip">Practice</span></div><a class="project-link" href="#contact">Let's discuss ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">My journey</div><h2>Learning, creating,<br><span class="gradient">getting better.</span></h2></div><p class="section-intro">I believe consistent practice and curiosity are the foundation of good work.</p></div>
+        <div class="journey">
+          <div class="panel journey-card reveal"><h3>Design journey</h3><div class="timeline-item"><b>Exploring UI/UX</b><span>Design foundations</span><p>Learning visual hierarchy, layouts, user flows, and how to make interfaces easier to use.</p></div><div class="timeline-item"><b>Wireframes & prototypes</b><span>Hands-on practice</span><p>Turning early ideas into screen layouts and interactive design concepts.</p></div></div>
+          <div class="panel journey-card reveal"><h3>Development journey</h3><div class="timeline-item"><b>Web development learner</b><span>Current focus</span><p>Building knowledge of web technologies and practising by creating responsive pages.</p></div><div class="timeline-item"><b>What's next</b><span>Continuous growth</span><p>Building more projects, improving code quality, and learning modern front-end workflows.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="contact-info"><div class="kicker">Get in touch</div><h2>Have an idea?<br><span class="gradient">Let's talk.</span></h2><p>I'm open to learning opportunities, creative collaborations, feedback, and connecting with people in tech and design.</p><div class="contact-detail">✉ <strong id="emailText">Add your email address</strong></div><div class="contact-detail">⌁ <strong>Available for meaningful connections</strong></div></div>
+          <form id="contactForm">
+            <input id="name" type="text" placeholder="Your name" required aria-label="Your name">
+            <input id="email" type="email" placeholder="Your email" required aria-label="Your email">
+            <textarea id="message" placeholder="Tell me a little about your idea..." required aria-label="Your message"></textarea>
+            <button class="btn btn-primary" type="submit">Prepare message ↗</button>
+            <p class="form-note">This opens your email app with the message prepared. Add your email address in the website code first.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Abdul Muqeet. Built with curiosity.</span><div class="socials"><a href="#" data-placeholder="github">GitHub</a><a href="#" data-placeholder="linkedin">LinkedIn</a><a href="#home">Back to top ↑</a></div></div></footer>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // PERSONALIZE THESE VALUES before publishing your portfolio.
+    const PROFILE = {
+      email: "your.email@example.com",
+      github: "https://github.com/your-username",
+      linkedin: "https://www.linkedin.com/in/your-profile"
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("emailText").textContent = PROFILE.email;
+    document.querySelector('[data-placeholder="github"]').href = PROFILE.github;
+    document.querySelector('[data-placeholder="linkedin"]').href = PROFILE.linkedin;
+
+    const navbar = document.getElementById("navbar");
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 20);
+      backTop.classList.toggle("show", window.scrollY > 500);
+    });
+    backTop.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // Project category filters.
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".project").forEach(card => {
+          card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    // Reveal sections as they enter the viewport.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Simple light/dark theme toggle.
+    let light = false;
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      light = !light;
+      document.documentElement.style.setProperty("--bg", light ? "#f3f6fb" : "#090d18");
+      document.documentElement.style.setProperty("--panel", light ? "#ffffff" : "#101827");
+      document.documentElement.style.setProperty("--panel2", light ? "#eaf0f8" : "#121e30");
+      document.documentElement.style.setProperty("--text", light ? "#111a2b" : "#eef3ff");
+      document.documentElement.style.setProperty("--muted", light ? "#59677b" : "#9aa8bd");
+      document.documentElement.style.setProperty("--line", light ? "rgba(25,48,82,.16)" : "rgba(173,195,230,.13)");
+      document.body.style.background = light ? "#f3f6fb" : "";
+      document.getElementById("themeToggle").textContent = light ? "☾" : "☼";
+    });
+
+    // Uses mailto: no backend or server is required.
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!PROFILE.email || PROFILE.email === "your.email@example.com") {
+        alert("Please add your real email address in the PROFILE section of the script first.");
+        return;
+      }
+      const name = document.getElementById("name").value.trim();
+      const sender = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent("Portfolio enquiry from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + sender + "\n\n" + message);
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
